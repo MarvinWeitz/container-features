@@ -1,8 +1,8 @@
 {
     "id": "typescript",
-    "version": "2.0.0",
+    "version": "3.0.0",
     "name": "TypeScript",
-    "description": "Installs TypeScript and tsx as global npm packages, and configures VS Code for TypeScript/JavaScript development (ESLint, formatter defaults). Requires Node.js / npm to be installed first.",
+    "description": "Installs TypeScript and tsx as global npm packages, and keeps imports updated when TypeScript/JavaScript files are moved in VS Code. Requires Node.js / npm to be installed first.",
     "options": {
         "typescript": {
             "type": "string",
@@ -28,21 +28,9 @@
     ],
     "customizations": {
         "vscode": {
-            "extensions": [
-                "dbaeumer.vscode-eslint",
-                "esbenp.prettier-vscode",
-                "YoavBls.pretty-ts-errors",
-                "meganrogge.template-string-converter"
-            ],
             "settings": {
-                "editor.codeActionsOnSave": {
-                    "source.fixAll.eslint": "always"
-                },
                 "typescript.updateImportsOnFileMove.enabled": "always",
-                "javascript.updateImportsOnFileMove.enabled": "always",
-                "[javascript][typescript][typescriptreact]": {
-                    "editor.defaultFormatter": "esbenp.prettier-vscode"
-                }
+                "javascript.updateImportsOnFileMove.enabled": "always"
             }
         }
     }

@@ -1,6 +1,6 @@
 {
     "id": "cap-dev-stack",
-    "version": "1.0.3",
+    "version": "2.0.0",
     "name": "CAP Dev Stack",
     "description": "Installs SAP CAP development tools as global npm packages (cds-dk, mbt, mta). Requires Node.js / npm to be installed first.",
     "options": {
@@ -34,19 +34,5 @@
     },
     "installsAfter": [
         "ghcr.io/devcontainers/features/node"
-    ],
-    "customizations": {
-        "vscode": {
-            "extensions": [
-                "SAPSE.vscode-cds",
-                "qwtel.sqlite-viewer",
-                "humao.rest-client"
-            ],
-            "settings": {
-                "[cds]": {
-                    "editor.defaultFormatter": "SAPSE.vscode-cds"
-                }
-            }
-        }
-    }
+    ]
 }

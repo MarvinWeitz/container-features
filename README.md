@@ -20,15 +20,18 @@ Set up a complete SAP BTP toolchain (Cloud Foundry CLI, CAP, Fiori tools, TypeSc
 
 | Feature | What you get |
 | --- | --- |
-| [`dev-defaults`](src/dev-defaults) | Curated VS Code extensions and editor settings (GitLens, Copilot, spell check, Markdown, CSV, …) |
-| [`typescript`](src/typescript) | TypeScript and `tsx` globally, plus ESLint, Prettier and Pretty TS Errors |
+| [`typescript`](src/typescript) | TypeScript and `tsx` globally |
 | [`btp-cli-tools`](src/btp-cli-tools) | Cloud Foundry CLI with optional CF plugins |
-| [`cap-dev-stack`](src/cap-dev-stack) | SAP CAP tooling (`@sap/cds-dk`, `mbt`, `mta`) and CDS extensions |
-| [`fiori-dev-stack`](src/fiori-dev-stack) | SAP Fiori tooling (`yo`, `@sap/generator-fiori`) and Fiori extensions |
+| [`cap-dev-stack`](src/cap-dev-stack) | SAP CAP tooling (`@sap/cds-dk`, `mbt`, `mta`) |
+| [`fiori-dev-stack`](src/fiori-dev-stack) | SAP Fiori tooling (`yo`, `@sap/generator-fiori`) |
 | [`npm-feeds`](src/npm-feeds) | Private npm registries: scope→URL mapping at build time, PAT prompt on first start |
 | [`devcontainer-tools`](src/devcontainer-tools) | Dev Container CLI (`@devcontainers/cli`) |
 
 Each Feature's folder has its own README with all available options.
+
+The Features don't install VS Code extensions. Add the ones you want under
+`customizations.vscode.extensions` in your own `devcontainer.json`; the Feature READMEs list
+recommended ones.
 
 ## 🚀 Quick start
 
@@ -39,7 +42,7 @@ Add the Features you need to `.devcontainer/devcontainer.json`:
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
   "features": {
     "ghcr.io/devcontainers/features/node:1": { "version": "lts" },
-    "ghcr.io/cbs-consulting/container-features/cap-dev-stack:1": {}
+    "ghcr.io/cbs-consulting/container-features/cap-dev-stack:2": {}
   }
 }
 ```
@@ -52,12 +55,11 @@ Then run **Dev Containers: Rebuild and Reopen in Container** in VS Code.
 {
   "features": {
     "ghcr.io/devcontainers/features/node:1": { "version": "lts" },
-    "ghcr.io/cbs-consulting/container-features/dev-defaults:1": {},
     "ghcr.io/cbs-consulting/container-features/devcontainer-tools:1": {},
-    "ghcr.io/cbs-consulting/container-features/typescript:2": {},
+    "ghcr.io/cbs-consulting/container-features/typescript:3": {},
     "ghcr.io/cbs-consulting/container-features/btp-cli-tools:1": {},
-    "ghcr.io/cbs-consulting/container-features/cap-dev-stack:1": {},
-    "ghcr.io/cbs-consulting/container-features/fiori-dev-stack:1": {},
+    "ghcr.io/cbs-consulting/container-features/cap-dev-stack:2": {},
+    "ghcr.io/cbs-consulting/container-features/fiori-dev-stack:2": {},
     "ghcr.io/cbs-consulting/container-features/npm-feeds:1": {
       "feeds": "@myorg|https://pkgs.dev.azure.com/org/_packaging/feed/npm/registry/|AZURE_DEVOPS_PAT"
     }
@@ -75,7 +77,7 @@ npm-based tools default to `latest`, which is resolved when the image is built. 
 ```jsonc
 {
   "features": {
-    "ghcr.io/cbs-consulting/container-features/cap-dev-stack:1": {
+    "ghcr.io/cbs-consulting/container-features/cap-dev-stack:2": {
       "cds-dk": "8.6.1",
       "mbt": "none"   // "none" skips installation
     }

@@ -34,17 +34,14 @@ Look before you ask. Collect these signals:
 | `manifest.yml`, `xs-security.json`, a `cf` script in `package.json` | `btp-cli-tools` |
 | `xs-app.json`, `@sap/html5-app-deployer`, an HTML5 repository module in `mta.yaml` | suggest `html5-plugin` in `btp-cli-tools` `plugins` |
 | `ui5.yaml`, `webapp/manifest.json`, `@sap/ux-ui5-tooling`, `@ui5/cli` | `fiori-dev-stack` |
-| `tsconfig.json` or `typescript` in `package.json` | `typescript` (major `2`) |
+| `tsconfig.json` or `typescript` in `package.json` | `typescript` (major `3`) |
 | `@scope:registry=` lines in a project `.npmrc`, or scoped packages from a private registry | `npm-feeds` (see step 3) |
 | `engines.node` in `package.json`, `.nvmrc` | the `version` of the Node Feature |
 | an existing `.devcontainer/devcontainer.json`, `Dockerfile` or `docker-compose.yml` | extend it, don't replace it |
 
-Two Features have no project signal, so ask instead of adding them silently:
-
-- `dev-defaults` is an opinionated editor setup (Copilot Chat, GitLens, English and German spell
-  check, format on save, a ruler at 80). Offer it; some teams have their own.
-- `devcontainer-tools` installs the Dev Container CLI. Useful for people who build or test dev
-  containers themselves, or run them in CI.
+`devcontainer-tools` has no project signal, so ask instead of adding it silently. It installs the
+Dev Container CLI, which is useful for people who build or test dev containers themselves, or run
+them in CI.
 
 Starting from nothing? The ready-made templates in
 [cbs-consulting/container-templates](https://github.com/cbs-consulting/container-templates) may
@@ -54,14 +51,18 @@ already fit. Mention them before you write a file by hand.
 
 Rules that hold for every Feature:
 
-- **Node first.** Every Feature except `btp-cli-tools` and `dev-defaults` needs npm. Add
+- **Node first.** Every Feature except `btp-cli-tools` needs npm. Add
   `ghcr.io/devcontainers/features/node` with `"version": "lts"` or the project's major. Without
   it the build stops with `ERROR: npm was not found on PATH`.
 - **Debian or Ubuntu base.** `btp-cli-tools` installs from apt. Keep the user's image if it is
   Debian or Ubuntu based; otherwise suggest `mcr.microsoft.com/devcontainers/base:ubuntu`.
 - **Major tags.** Reference each Feature by its current major, read from the `version` field
-  (today `:1` for all of them and `:2` for `typescript`). `typescript:2` replaced `ts-node` with
-  `tsx`; stay on `:1` only if the project needs ts-node.
+  (today `:2` for `cap-dev-stack` and `fiori-dev-stack`, `:3` for `typescript` and `:1` for the
+  rest). `typescript:2` replaced `ts-node` with `tsx`; stay on `:1` only if the project needs
+  ts-node.
+- **Extensions go in the project.** The Features install no VS Code extensions. If the user wants
+  some, add them under `customizations.vscode.extensions`; each Feature README lists recommended
+  ones. Add only what the user asks for, since every extension slows the container down.
 - **`none` skips a tool.** Every npm-based option takes `latest`, an exact version, or `none`.
   For example `"mbt": "none"` when the project has no `mta.yaml` and the user does not want it.
 - **Merge, don't overwrite.** Keep the user's existing keys, comments, Features and
@@ -75,7 +76,7 @@ A CAP project with an MTA and a private feed ends up like this:
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
   "features": {
     "ghcr.io/devcontainers/features/node:1": { "version": "lts" },
-    "ghcr.io/cbs-consulting/container-features/cap-dev-stack:1": {},
+    "ghcr.io/cbs-consulting/container-features/cap-dev-stack:2": {},
     "ghcr.io/cbs-consulting/container-features/btp-cli-tools:1": { "plugins": "multiapps" },
     "ghcr.io/cbs-consulting/container-features/npm-feeds:1": {
       "feeds": "@myorg|https://pkgs.dev.azure.com/org/_packaging/feed/npm/registry/|AZURE_DEVOPS_PAT"
@@ -147,6 +148,7 @@ Feature's job, don't do it by hand.
 | `remoteEnv` variable is empty | It was not set on the host when VS Code started. Set it, restart VS Code, rebuild. |
 | Tools changed after a rebuild with no config change | `latest` resolved to a newer version. Pin the last working version. |
 | `ts-node` is gone | `typescript:2` replaced it with `tsx`. Use `tsx`, or go back to `typescript:1`. |
+| CDS, Fiori, ESLint or Prettier extensions are gone | Since `cap-dev-stack:2`, `fiori-dev-stack:2` and `typescript:3`, the Features install no extensions. Add them under `customizations.vscode.extensions` (see the Feature README). |
 
 Report a bug in a Feature at
 [cbs-consulting/container-features](https://github.com/cbs-consulting/container-features/issues).

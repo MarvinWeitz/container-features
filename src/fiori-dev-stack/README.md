@@ -16,7 +16,7 @@ Each package has its own version option that accepts:
 ```jsonc
 "features": {
     "ghcr.io/devcontainers/features/node:1": {},
-    "ghcr.io/cbs-consulting/container-features/fiori-dev-stack:1": {}
+    "ghcr.io/cbs-consulting/container-features/fiori-dev-stack:2": {}
 }
 ```
 
@@ -31,18 +31,31 @@ Each package has its own version option that accepts:
 
 Any image where `npm` is available on `PATH`. Runs as `root` during the build.
 
-## VS Code Customizations
+## Recommended extensions
 
-This feature automatically installs the following when VS Code connects:
+> **2.0.0:** This Feature no longer installs VS Code extensions or settings, because they slowed down
+> containers that combined several Features. Stay on `fiori-dev-stack:1` to keep them, or add the ones
+> you want to your own `devcontainer.json`. Set project-specific paths like `i18n-ally.localesPaths`
+> there too:
 
-**Extensions:** `formulahendry.auto-rename-tag`, `SAPSE.sap-ux-fiori-tools-extension-pack`, `lokalise.i18n-ally`
-
-**Settings** (project-specific paths like `i18n-ally.localesPaths` must be set in your own `devcontainer.json`):
-- `i18n-ally.displayLanguage: "de"`
-- `i18n-ally.enabledFrameworks: ["ui5"]`
-- `i18n-ally.keystyle: "flat"`
-- `i18n-ally.sourceLanguage: "de"`
-- `i18n-ally.regex.usageMatchAppend` for `t('key')` pattern
+```jsonc
+"customizations": {
+    "vscode": {
+        "extensions": [
+            "SAPSE.sap-ux-fiori-tools-extension-pack",
+            "lokalise.i18n-ally",
+            "formulahendry.auto-rename-tag"
+        ],
+        "settings": {
+            "i18n-ally.displayLanguage": "de",
+            "i18n-ally.enabledFrameworks": ["ui5"],
+            "i18n-ally.keystyle": "flat",
+            "i18n-ally.sourceLanguage": "de",
+            "i18n-ally.regex.usageMatchAppend": ["\\bt\\(['\"`]({key})['\"`]\\)"]
+        }
+    }
+}
+```
 
 **MCP servers** (add to your `devcontainer.json` `customizations.vscode.mcp`):
 ```jsonc

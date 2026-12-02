@@ -16,7 +16,7 @@ Each package has its own version option that accepts:
 ```jsonc
 "features": {
     "ghcr.io/devcontainers/features/node:1": {},
-    "ghcr.io/cbs-consulting/container-features/cap-dev-stack:1": {
+    "ghcr.io/cbs-consulting/container-features/cap-dev-stack:2": {
         "cds-dk": "latest",
         "mbt": "none"
     }
@@ -35,11 +35,17 @@ Each package has its own version option that accepts:
 
 Any image where `npm` is available on `PATH`. Runs as `root` during the build.
 
-## VS Code Customizations
+## Recommended extensions
 
-This feature automatically installs the following when VS Code connects:
+> **2.0.0:** This Feature no longer installs VS Code extensions or settings, because they slowed down
+> containers that combined several Features. Stay on `cap-dev-stack:1` to keep them, or add the ones
+> you want to your own `devcontainer.json`:
 
-**Extensions:** `SAPSE.vscode-cds`, `qwtel.sqlite-viewer`, `humao.rest-client`
-
-**Settings:**
-- `[cds]` → formatter: `SAPSE.vscode-cds`
+```jsonc
+"customizations": {
+    "vscode": {
+        "extensions": ["SAPSE.vscode-cds", "qwtel.sqlite-viewer", "humao.rest-client"],
+        "settings": { "[cds]": { "editor.defaultFormatter": "SAPSE.vscode-cds" } }
+    }
+}
+```

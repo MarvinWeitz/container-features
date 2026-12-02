@@ -42,7 +42,6 @@ jobs:
         feature:
           - btp-cli-tools
           - cap-dev-stack
-          - dev-defaults
           - devcontainer-tools
           - fiori-dev-stack
           - npm-feeds

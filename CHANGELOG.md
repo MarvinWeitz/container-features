@@ -10,6 +10,18 @@ unless the pull request has the label "no changelog". From time to time,
 
 ## Unreleased
 
+- dev-defaults: removed. It only installed VS Code extensions and editor settings,
+  which slowed down containers. The published `dev-defaults:1` stays available; add
+  the extensions you want to your own `devcontainer.json` instead.
+- cap-dev-stack 2.0.0: no longer installs VS Code extensions (SAP CDS, SQLite
+  Viewer, REST Client) or the CDS formatter setting, because Feature extensions
+  slowed down containers. The README lists them to add yourself.
+- fiori-dev-stack 2.0.0: no longer installs VS Code extensions (Fiori tools
+  extension pack, i18n Ally, Auto Rename Tag) or the i18n Ally settings. The
+  README lists them to add yourself.
+- typescript 3.0.0: no longer installs VS Code extensions (ESLint, Prettier,
+  Pretty TS Errors, Template String Converter) or the ESLint and Prettier
+  settings. It still sets `updateImportsOnFileMove` for TypeScript and JavaScript.
 - Agent skill 0.1.0: new agent skill in `skills/container-features/SKILL.md`
   that picks and sets up the Features in a `devcontainer.json`. The repository
   is an agent plugin (`plugin.json` and `.claude-plugin/plugin.json`), so the

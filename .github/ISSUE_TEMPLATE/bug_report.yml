@@ -16,7 +16,6 @@ body:
       options:
         - btp-cli-tools
         - cap-dev-stack
-        - dev-defaults
         - devcontainer-tools
         - fiori-dev-stack
         - npm-feeds
@@ -35,7 +34,7 @@ body:
           "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
           "features": {
             "ghcr.io/devcontainers/features/node:1": { "version": "lts" },
-            "ghcr.io/cbs-consulting/container-features/cap-dev-stack:1": {}
+            "ghcr.io/cbs-consulting/container-features/cap-dev-stack:2": {}
           }
         }
     validations:
