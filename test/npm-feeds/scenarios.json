@@ -2,24 +2,26 @@
     "npm_feeds_registry": {
         "image": "mcr.microsoft.com/devcontainers/base:debian",
         "features": {
-            "ghcr.io/devcontainers/features/node:1": {
-                "version": "lts"
+            "ghcr.io/devcontainers/features/node:2": {
+                "version": "lts",
+                "pnpmVersion": "latest"
             },
             "npm-feeds": {
-                "feeds": "@scope1|https://pkgs.example.com/npm/registry/|TEST_TOKEN_1;@scope2|https://npm2.example.com/registry/|TEST_TOKEN_2",
+                "feeds": "@scope1|https://pkgs.example.com/npm/registry/|TEST_TOKEN_1;@scope2|https://npm2.example.com/registry/|TEST_TOKEN_2;@localscope|http://localhost:4873/|TEST_TOKEN_3",
                 "token-env-var": "TEST_TOKEN_FALLBACK"
             }
         },
         "containerEnv": {
             "TEST_TOKEN_1": "pat-for-scope1",
             "TEST_TOKEN_2": "pat-for-scope2",
+            "TEST_TOKEN_3": "special;chars#in\\token=",
             "TEST_TOKEN_FALLBACK": "pat-fallback"
         }
     },
     "npm_feeds_fallback_token": {
         "image": "mcr.microsoft.com/devcontainers/base:debian",
         "features": {
-            "ghcr.io/devcontainers/features/node:1": {
+            "ghcr.io/devcontainers/features/node:2": {
                 "version": "lts"
             },
             "npm-feeds": {
@@ -27,7 +29,7 @@
                 "token-env-var": "TEST_TOKEN_FALLBACK"
             }
         },
-        "containerEnv": {
+        "remoteEnv": {
             "TEST_TOKEN_FALLBACK": "pat-fallback"
         }
     }
