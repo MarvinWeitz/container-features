@@ -29,6 +29,7 @@
     "customizations": {
         "vscode": {
             "settings": {
+                "js/ts.updateImportsOnFileMove.enabled": "always",
                 "typescript.updateImportsOnFileMove.enabled": "always",
                 "javascript.updateImportsOnFileMove.enabled": "always"
             }

@@ -19,8 +19,9 @@ Requires Node.js / npm. Add `ghcr.io/devcontainers/features/node` before this fe
 
 ## Settings applied
 
-- `typescript.updateImportsOnFileMove.enabled: "always"`
-- `javascript.updateImportsOnFileMove.enabled: "always"`
+- `js/ts.updateImportsOnFileMove.enabled: "always"`
+- `typescript.updateImportsOnFileMove.enabled` and `javascript.updateImportsOnFileMove.enabled`, set to
+  `"always"` as well, the older names of the same setting for VS Code versions before the rename
 
 ## Recommended extensions
 
