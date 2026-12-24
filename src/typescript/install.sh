@@ -11,7 +11,7 @@ require_npm "typescript"
 
 # Feature options are exposed as uppercased environment variables.
 # typescript -> TYPESCRIPT, tsx -> TSX
-install_pkg "typescript" "${TYPESCRIPT:-latest}"
-install_pkg "tsx"        "${TSX:-latest}"
+install_pkg "typescript" "${TYPESCRIPT:-latest}" tsc
+install_pkg "tsx"        "${TSX:-latest}"        tsx
 
 echo "Done."

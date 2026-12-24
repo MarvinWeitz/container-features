@@ -10,5 +10,17 @@
                 "generator-fiori": "latest"
             }
         }
+    },
+    "fiori_dev_stack_generator_only": {
+        "image": "mcr.microsoft.com/devcontainers/base:debian",
+        "features": {
+            "ghcr.io/devcontainers/features/node:2": {
+                "version": "lts"
+            },
+            "fiori-dev-stack": {
+                "yo": "none",
+                "generator-fiori": "1.34.0"
+            }
+        }
     }
 }

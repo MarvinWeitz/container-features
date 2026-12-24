@@ -11,5 +11,32 @@
                 "mta": "latest"
             }
         }
+    },
+    "cap_dev_stack_pinned_on_node_20": {
+        "image": "mcr.microsoft.com/devcontainers/base:debian",
+        "features": {
+            "ghcr.io/devcontainers/features/node:2": {
+                "version": "20"
+            },
+            "cap-dev-stack": {
+                "cds-dk": "9.9.8",
+                "mbt": "1.2.75",
+                "mta": "none"
+            }
+        }
+    },
+    "cap_dev_stack_npm_12": {
+        "image": "mcr.microsoft.com/devcontainers/base:debian",
+        "features": {
+            "ghcr.io/devcontainers/features/node:2": {
+                "version": "lts",
+                "npmVersion": "12"
+            },
+            "cap-dev-stack": {
+                "cds-dk": "9.9.8",
+                "mbt": "1.2.30",
+                "mta": "latest"
+            }
+        }
     }
 }

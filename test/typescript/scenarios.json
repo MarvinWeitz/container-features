@@ -18,7 +18,7 @@
                 "version": "lts"
             },
             "typescript": {
-                "typescript": "latest",
+                "typescript": "5.9.3",
                 "tsx": "none"
             }
         }

@@ -33,7 +33,11 @@ Each package has its own version option that accepts:
 
 ## OS Support
 
-Any image where `npm` is available on `PATH`. Runs as `root` during the build.
+Debian and Ubuntu based images with `npm` on `PATH`. The install script needs `bash`, which Alpine images don't include.
+
+The build runs as `root`. The packages then get the same owner and group as the global `node_modules` folder, so where the container user manages that folder, as with the Node Feature, `npm install -g` can update them. The build fails if an installed tool doesn't start.
+
+The latest `@sap/cds-dk` needs Node.js 22.12 or newer. On an older Node.js version, pin a version that supports it, for example `"cds-dk": "9.9.8"` on Node.js 20.
 
 ## VS Code Customizations
 

@@ -11,6 +11,6 @@ set -e
 source dev-container-features-test-lib
 
 check "yo is installed" yo --version
-check "generator-fiori is installed" bash -c "npm ls -g @sap/generator-fiori"
+check "yo runs generator-fiori" bash -c "cd /tmp && yo @sap/fiori --help | grep -F 'yo @sap/fiori'"
 
 reportResults

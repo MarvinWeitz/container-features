@@ -10,8 +10,10 @@ source "$(dirname "$0")/npm-utils.sh"
 require_npm "cap-dev-stack"
 
 # Feature options are exposed as uppercased environment variables (cds-dk -> CDS_DK, ...).
-install_pkg "@sap/cds-dk"                   "${CDS_DK:-latest}"
-install_pkg "mbt"                           "${MBT:-latest}"
-install_pkg "mta"                           "${MTA:-latest}"
+# mta and older mbt versions download their program in an install script. cds-dk 8 and 9 need
+# better-sqlite3's to use SQLite.
+install_pkg "@sap/cds-dk" "${CDS_DK:-latest}" cds "better-sqlite3"
+install_pkg "mbt"         "${MBT:-latest}"    mbt "mbt"
+install_pkg "mta"         "${MTA:-latest}"    mta "mta"
 
 echo "Done."

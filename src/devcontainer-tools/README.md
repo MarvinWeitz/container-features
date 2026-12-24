@@ -23,5 +23,7 @@ The `cli` option accepts `latest` (default), `none` to skip installation, or a s
 
 ## OS Support
 
-Any image where `npm` is available on `PATH`. Runs as `root` during the build.
+Debian and Ubuntu based images with `npm` on `PATH`. The install script needs `bash`, which Alpine images don't include.
+
+The build runs as `root`. The packages then get the same owner and group as the global `node_modules` folder, so where the container user manages that folder, as with the Node Feature, `npm install -g` can update them. The build fails if an installed tool doesn't start.
 

@@ -10,6 +10,15 @@ unless the pull request has the label "no changelog". From time to time,
 
 ## Unreleased
 
+- cap-dev-stack 1.1.0, fiori-dev-stack 1.1.0, typescript 2.1.0 and
+  devcontainer-tools 1.1.0: the container user can update the installed packages
+  with `npm install -g`. The npm cache no longer stays in the image. The build
+  now fails if an installed tool doesn't start, for example `@sap/cds-dk` 10 on
+  Node.js 20, instead of leaving a broken tool behind.
+- cap-dev-stack 1.1.0: `mta`, older `mbt` versions and SQLite in `@sap/cds-dk` 8
+  and 9 work with npm 12, which blocks install scripts by default.
+- Agent skill 0.1.2: explains the new build error and how to use ts-node without
+  `typescript:1`, whose ts-node crashes with TypeScript 7.
 - Agent skill 0.1.0: new agent skill in `skills/container-features/SKILL.md`
   that picks and sets up the Features in a `devcontainer.json`. The repository
   is an agent plugin (`plugin.json` and `.claude-plugin/plugin.json`), so the

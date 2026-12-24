@@ -12,6 +12,10 @@ source dev-container-features-test-lib
 
 check "cds-dk is installed" cds --version
 check "mbt is installed" mbt --version
-check "mta is installed" mta --version
+# mta prints nothing and exits with 0 if its program was not downloaded.
+check "mta is installed" bash -c "mta --version | grep -F 'MTA version'"
+check "npm cache is not in the image" sudo test ! -e /root/.npm/_cacache
+# Runs last, because it replaces cds-dk.
+check "container user can update cds-dk" bash -c '[ "$(id -u)" -ne 0 ] && npm install -g @sap/cds-dk@9.9.8 && cds --version | grep -F 9.9.8'
 
 reportResults
