@@ -7,7 +7,7 @@ Each package has its own version option that accepts:
 
 - `latest` &mdash; install the latest version (default),
 - `none` &mdash; skip the package,
-- a specific version typed by hand (e.g. `8.6.1`).
+- a specific version typed by hand (e.g. `10.2.2`).
 
 `latest` is resolved when the container image is built, so rebuilding the same configuration can install newer versions. Pin the last working exact version if an update causes a problem or the toolchain must remain stable.
 
@@ -15,7 +15,7 @@ Each package has its own version option that accepts:
 
 ```jsonc
 "features": {
-    "ghcr.io/devcontainers/features/node:1": {},
+    "ghcr.io/devcontainers/features/node:2": {},
     "ghcr.io/cbs-consulting/container-features/cap-dev-stack:2": {
         "cds-dk": "latest",
         "mbt": "none"

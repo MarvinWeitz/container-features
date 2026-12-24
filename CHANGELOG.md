@@ -49,6 +49,8 @@ unless the pull request has the label "no changelog". From time to time,
   instead of building without `cf`. `skip-cf-on-failure` also covers failed
   plugin downloads, while an unknown plugin name still fails. Images without
   `apt` fail with a clear error.
+- Agent skill 0.2.0: sets up the Node.js Feature as `:2` instead of `:1`, which
+  no longer gets fixes.
 - Agent skill 0.1.0: new agent skill in `skills/container-features/SKILL.md`
   that picks and sets up the Features in a `devcontainer.json`. The repository
   is an agent plugin (`plugin.json` and `.claude-plugin/plugin.json`), so the

@@ -15,7 +15,7 @@ Each package has its own version option that accepts:
 
 ```jsonc
 "features": {
-    "ghcr.io/devcontainers/features/node:1": {},
+    "ghcr.io/devcontainers/features/node:2": {},
     "ghcr.io/cbs-consulting/container-features/fiori-dev-stack:2": {}
 }
 ```

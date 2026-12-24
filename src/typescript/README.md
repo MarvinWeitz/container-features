@@ -56,7 +56,7 @@ The build runs as `root`. The packages then get the same owner and group as the 
 
 ```jsonc
 "features": {
-    "ghcr.io/devcontainers/features/node:1": { "version": "lts" },
+    "ghcr.io/devcontainers/features/node:2": { "version": "lts" },
     "ghcr.io/cbs-consulting/container-features/typescript:3": {}
 }
 ```
