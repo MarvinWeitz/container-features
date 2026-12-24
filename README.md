@@ -38,7 +38,7 @@ Add the Features you need to `.devcontainer/devcontainer.json`:
 {
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
   "features": {
-    "ghcr.io/devcontainers/features/node:1": { "version": "lts" },
+    "ghcr.io/devcontainers/features/node:2": { "version": "lts" },
     "ghcr.io/cbs-consulting/container-features/cap-dev-stack:1": {}
   }
 }
@@ -51,7 +51,7 @@ Then run **Dev Containers: Rebuild and Reopen in Container** in VS Code.
 ```jsonc
 {
   "features": {
-    "ghcr.io/devcontainers/features/node:1": { "version": "lts" },
+    "ghcr.io/devcontainers/features/node:2": { "version": "lts" },
     "ghcr.io/cbs-consulting/container-features/dev-defaults:1": {},
     "ghcr.io/cbs-consulting/container-features/devcontainer-tools:1": {},
     "ghcr.io/cbs-consulting/container-features/typescript:2": {},
@@ -76,7 +76,7 @@ npm-based tools default to `latest`, which is resolved when the image is built. 
 {
   "features": {
     "ghcr.io/cbs-consulting/container-features/cap-dev-stack:1": {
-      "cds-dk": "8.6.1",
+      "cds-dk": "10.2.2",
       "mbt": "none"   // "none" skips installation
     }
   }

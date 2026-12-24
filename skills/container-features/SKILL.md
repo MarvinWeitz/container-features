@@ -74,7 +74,7 @@ A CAP project with an MTA and a private feed ends up like this:
   "name": "my-cap-app",
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
   "features": {
-    "ghcr.io/devcontainers/features/node:1": { "version": "lts" },
+    "ghcr.io/devcontainers/features/node:2": { "version": "lts" },
     "ghcr.io/cbs-consulting/container-features/cap-dev-stack:1": {},
     "ghcr.io/cbs-consulting/container-features/btp-cli-tools:1": { "plugins": "multiapps" },
     "ghcr.io/cbs-consulting/container-features/npm-feeds:1": {
@@ -92,7 +92,7 @@ A CAP project with an MTA and a private feed ends up like this:
 npm-based tools default to `latest`, resolved when the image is built, so a rebuild can bring a
 new `@sap/cds-dk` without any change to the file. Ask once whether the container must be
 reproducible (a team, CI, a project in maintenance). If yes, pin exact versions; get the current
-one with `npm view <package> version`, for example `"cds-dk": "8.6.1"`. A tag such as `:1.2.0`
+one with `npm view <package> version`, for example `"cds-dk": "10.2.2"`. A tag such as `:1.2.0`
 also locks the Feature itself.
 
 ### Cloud Foundry plugins
@@ -141,6 +141,7 @@ Feature's job, don't do it by hand.
 | Symptom | Cause and fix |
 | --- | --- |
 | `ERROR: npm was not found on PATH` | The Node Feature is missing. Add it. |
+| `ERROR: Malformed npm-feeds entry` stops the build | An entry in `feeds` has no `@` before the scope, no `https://` in the URL, or an invalid variable name. Fix the entry named in the log. |
 | `cf` is missing, the build log says `Cloud Foundry CLI installation failed and will be skipped` | The Cloud Foundry apt repository was unavailable or its key invalid (for example cloudfoundry/cli#3863). The build went on because `skip-cf-on-failure` is `true`. Rebuild later; set it to `false` to make the build fail instead. |
 | No token prompt, or the prompt was skipped | Run `bash /usr/local/share/npm-feeds/post-create.sh` in the container terminal. It is safe to run again. |
 | `npm install` gets 401 or 403 from the feed | The token is wrong, expired or lacks package read access. Create a new one, then run the post-create script again. |

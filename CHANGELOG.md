@@ -10,6 +10,8 @@ unless the pull request has the label "no changelog". From time to time,
 
 ## Unreleased
 
+- Agent skill 0.1.1: sets up the Node.js Feature as `:2` instead of `:1`, which
+  no longer gets fixes.
 - Agent skill 0.1.0: new agent skill in `skills/container-features/SKILL.md`
   that picks and sets up the Features in a `devcontainer.json`. The repository
   is an agent plugin (`plugin.json` and `.claude-plugin/plugin.json`), so the

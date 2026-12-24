@@ -9,5 +9,5 @@
             "moby": false
         }
     },
-    "postCreateCommand": "npm install -g @devcontainers/cli"
+    "postCreateCommand": "sudo apt-get update && sudo apt-get install -y --no-install-recommends shellcheck && npm install -g @devcontainers/cli"
 }
