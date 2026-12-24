@@ -12,6 +12,15 @@ source dev-container-features-test-lib
 
 check "cds-dk is installed" cds --version
 check "mbt is installed" mbt --version
-check "mta is installed" mta --version
+# mta prints nothing and exits with 0 if its program was not downloaded.
+check "mta is installed" bash -c "mta --version | grep -F 'MTA version'"
+# Node Feature 1.x leaves pnpm in the same cache, so look for a package of this Feature.
+check "npm cache is not in the image" bash -c "! sudo grep -rqs '@sap/cds-dk' /root/.npm/_cacache"
+
+# Runs last, because it replaces cds-dk.
+update_cds_dk() {
+	[ "$(id -u)" -ne 0 ] && npm install -g @sap/cds-dk@9.9.8 && cds --version | grep -F 9.9.8
+}
+check "container user can update cds-dk" update_cds_dk
 
 reportResults

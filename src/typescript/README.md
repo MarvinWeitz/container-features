@@ -11,7 +11,7 @@ Requires Node.js / npm. Add `ghcr.io/devcontainers/features/node` before this fe
 | `typescript` | TypeScript version. `'latest'`, `'none'` to skip, or a specific version (e.g. `5.4.5`). | string | `latest` |
 | `tsx` | tsx version (runs `.ts` files directly, e.g. `tsx script.ts`). `'latest'`, `'none'` to skip, or a specific version. | string | `latest` |
 
-> **2.0.0:** `ts-node` was replaced by `tsx`, and the `ts-node` option no longer exists. Stay on `typescript:1` if you need ts-node, or install it yourself.
+> **2.0.0:** `ts-node` was replaced by `tsx`, and the `ts-node` option no longer exists. If you need ts-node, install it in your project next to TypeScript 5: `npm install -D ts-node typescript@5`. Don't go back to `typescript:1` for it: a global ts-node now pulls in TypeScript 7, which it can't run with.
 >
 > **3.0.0:** VS Code extensions (ESLint, Prettier, Pretty TS Errors, Template String Converter) and the settings that depend on them are no longer installed, because they slowed down containers that combined several Features. Add the ones you want to your own `devcontainer.json` (see below), or stay on `typescript:2`.
 
@@ -45,6 +45,12 @@ Add these to your own `devcontainer.json` if you want them:
     }
 }
 ```
+
+## OS Support
+
+Debian and Ubuntu based images with `npm` on `PATH`. The install script needs `bash`, which Alpine images don't include.
+
+The build runs as `root`. The packages then get the same owner and group as the global `node_modules` folder, so where the container user manages that folder, as with the Node Feature, `npm install -g` can update them. The build fails if an installed tool doesn't start.
 
 ## Example Usage
 

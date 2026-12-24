@@ -10,7 +10,7 @@ source "$(dirname "$0")/npm-utils.sh"
 require_npm "fiori-dev-stack"
 
 # Feature options are exposed as uppercased environment variables (yo -> YO, generator-fiori -> GENERATOR_FIORI, ...).
-install_pkg "yo"                   "${YO:-latest}"
+install_pkg "yo"                   "${YO:-latest}" yo
 install_pkg "@sap/generator-fiori" "${GENERATOR_FIORI:-latest}"
 
 echo "Done."

@@ -53,13 +53,15 @@ Rules that hold for every Feature:
 
 - **Node first.** Every Feature except `btp-cli-tools` needs npm. Add
   `ghcr.io/devcontainers/features/node` with `"version": "lts"` or the project's major. Without
-  it the build stops with `ERROR: npm was not found on PATH`.
+  it the build stops with `ERROR: npm was not found on PATH`. The latest `@sap/cds-dk` needs
+  Node.js 22.12; for a project on Node.js 20, pin `cds-dk` to a 9.x version.
 - **Debian or Ubuntu base.** `btp-cli-tools` installs from apt. Keep the user's image if it is
   Debian or Ubuntu based; otherwise suggest `mcr.microsoft.com/devcontainers/base:ubuntu`.
 - **Major tags.** Reference each Feature by its current major, read from the `version` field
   (today `:2` for `cap-dev-stack` and `fiori-dev-stack`, `:3` for `typescript` and `:1` for the
-  rest). `typescript:2` replaced `ts-node` with `tsx`; stay on `:1` only if the project needs
-  ts-node.
+  rest). `typescript:2` replaced `ts-node` with `tsx`. If the project needs ts-node, add `ts-node`
+  and `typescript@5` to its dev dependencies; the global ts-node from `typescript:1` crashes with
+  TypeScript 7.
 - **Extensions go in the project.** The Features install no VS Code extensions. If the user wants
   some, add them under `customizations.vscode.extensions`; each Feature README lists recommended
   ones. Add only what the user asks for, since every extension slows the container down.
@@ -147,8 +149,9 @@ Feature's job, don't do it by hand.
 | `npm install` gets 401 or 403 from the feed | The token is wrong, expired or lacks package read access. Create a new one, then run the post-create script again. |
 | `remoteEnv` variable is empty | It was not set on the host when VS Code started. Set it, restart VS Code, rebuild. |
 | Tools changed after a rebuild with no config change | `latest` resolved to a newer version. Pin the last working version. |
-| `ts-node` is gone | `typescript:2` replaced it with `tsx`. Use `tsx`, or go back to `typescript:1`. |
+| `ts-node` is gone | `typescript:2` replaced it with `tsx`. Use `tsx`, or run `npm install -D ts-node typescript@5` in the project. Don't go back to `typescript:1`, whose ts-node crashes with TypeScript 7. |
 | CDS, Fiori, ESLint or Prettier extensions are gone | Since `cap-dev-stack:2`, `fiori-dev-stack:2` and `typescript:3`, the Features install no extensions. Add them under `customizations.vscode.extensions` (see the Feature README). |
+| `ERROR: <package> was installed, but '<tool> --version' failed` stops the build | The tool doesn't support the Node.js version, or its download failed; the log shows which. For example, `@sap/cds-dk` 10 needs Node.js 22.12, so raise the Node Feature's `version` or pin `"cds-dk": "9.9.8"`. After a failed download, rebuild. |
 
 Report a bug in a Feature at
 [cbs-consulting/container-features](https://github.com/cbs-consulting/container-features/issues).

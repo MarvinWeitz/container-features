@@ -10,6 +10,6 @@ source "$(dirname "$0")/npm-utils.sh"
 require_npm "devcontainer-tools"
 
 # Feature option 'cli' is exposed as CLI environment variable.
-install_pkg "@devcontainers/cli" "${CLI:-latest}"
+install_pkg "@devcontainers/cli" "${CLI:-latest}" devcontainer
 
 echo "Done."

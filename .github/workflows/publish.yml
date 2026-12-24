@@ -31,6 +31,10 @@ jobs:
       - name: Check shared library copies are in sync
         run: ./scripts/sync-lib.sh --check
 
+      # A scenario test can't expect a failing build, so this script tests the check directly.
+      - name: Check tools that don't start are rejected
+        run: ./test/npm-utils/check_command.sh
+
   test:
     name: Test ${{ matrix.feature }}
     runs-on: ubuntu-latest
