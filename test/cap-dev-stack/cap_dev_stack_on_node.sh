@@ -14,7 +14,8 @@ check "cds-dk is installed" cds --version
 check "mbt is installed" mbt --version
 # mta prints nothing and exits with 0 if its program was not downloaded.
 check "mta is installed" bash -c "mta --version | grep -F 'MTA version'"
-check "npm cache is not in the image" sudo test ! -e /root/.npm/_cacache
+# Node Feature 1.x leaves pnpm in the same cache, so look for a package of this Feature.
+check "npm cache is not in the image" bash -c "! sudo grep -rqs '@sap/cds-dk' /root/.npm/_cacache"
 
 # Runs last, because it replaces cds-dk.
 update_cds_dk() {
