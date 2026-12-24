@@ -35,6 +35,16 @@ unless the pull request has the label "no changelog". From time to time,
   and 9 work with npm 12, which blocks install scripts by default.
 - Agent skill 0.2.0: explains the new build error and how to use ts-node without
   `typescript:1`, whose ts-node crashes with TypeScript 7.
+- npm-feeds 1.1.0: private packages are no longer looked up in the public npm
+  registry by pnpm 11 and later or after a switch to another Node version. The
+  scope mappings are now also written to `~/.npmrc`.
+- npm-feeds 1.1.0: a malformed entry in `feeds` (a scope without `@`, a URL
+  without `https://`, an invalid variable name) now stops the build. Before, it
+  was skipped or reported as configured, but never worked.
+- npm-feeds 1.1.0: a mounted or symlinked `~/.npmrc` is edited in place, and
+  tokens that contain `;`, `#` or a backslash are no longer cut off or changed.
+- npm-feeds 1.1.0: the README recommends `remoteEnv` for the token instead of
+  `containerEnv`, which exposes it in the container's configuration.
 - Agent skill 0.1.0: new agent skill in `skills/container-features/SKILL.md`
   that picks and sets up the Features in a `devcontainer.json`. The repository
   is an agent plugin (`plugin.json` and `.claude-plugin/plugin.json`), so the

@@ -35,6 +35,10 @@ jobs:
       - name: Check tools that don't start are rejected
         run: ./test/npm-utils/check_command.sh
 
+      # A scenario test can't expect a failing build, so this script runs install.sh directly.
+      - name: Check malformed npm feeds are rejected
+        run: ./test/npm-feeds/reject_malformed_feeds.sh
+
   test:
     name: Test ${{ matrix.feature }}
     runs-on: ubuntu-latest
