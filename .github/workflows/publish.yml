@@ -27,7 +27,7 @@ jobs:
     name: Lint shell scripts
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Run shellcheck
         run: shellcheck lib/*.sh scripts/*.sh src/*/*.sh test/test.sh test/*/*.sh
@@ -69,9 +69,9 @@ jobs:
           - feature: btp-cli-tools
             scenario: btp_cli_tools_with_plugins
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
 
@@ -96,10 +96,10 @@ jobs:
             --features "$FEATURE" \
             ${SCENARIO:+--filter "$SCENARIO"}
 
-  # Branch protection requires a single "Test features" check; this job reports it for lint and
+  # Branch protection requires a single "Test" check; this job reports it for lint and
   # the whole test matrix.
   test-summary:
-    name: Test features
+    name: Test
     needs: [lint, test]
     if: always()
     runs-on: ubuntu-latest
@@ -123,9 +123,9 @@ jobs:
       contents: read
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
 

@@ -1,7 +1,9 @@
 # Contributing
 
 Thank you for helping to improve the cbs Dev Container Features. This guide
-explains how to propose a change and how to test it locally.
+explains how to propose a change and how to test it locally. The rules that CI
+enforces are collected in [AGENTS.md](AGENTS.md); they apply to people and
+coding agents alike.
 
 By taking part in this project you agree to follow our
 [Code of Conduct](CODE_OF_CONDUCT.md). To report a security problem, follow the
@@ -67,7 +69,7 @@ approach.
    documentation fix, gets the label "no changelog" instead. Dependabot pull
    requests need neither.
 9. Open a pull request against `main` and fill in the template. It needs the
-   checks **Test features** (lint and scenario tests) and **Changelog entry**.
+   checks **Test** (lint and scenario tests) and **Changelog entry**.
 
 Pull requests are merged through a merge queue. Once the checks pass and the
 pull request is approved, choose **Merge when ready**: GitHub tests it on top
