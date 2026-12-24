@@ -1,0 +1,7 @@
+{
+    "name": "ci-devcontainer-cli",
+    "private": true,
+    "devDependencies": {
+        "@devcontainers/cli": "0.93.0"
+    }
+}

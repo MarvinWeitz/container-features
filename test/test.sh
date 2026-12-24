@@ -36,9 +36,16 @@ run_single() {
 if [ -n "$1" ]; then
 	run_single "$1"
 else
+	# Keep going after a failure, so that one broken Feature doesn't hide the others.
+	failed=()
 	for feature_dir in src/*/; do
-		run_single "$(basename "${feature_dir}")"
+		feature="$(basename "${feature_dir}")"
+		run_single "${feature}" || failed+=("${feature}")
 	done
+	if [ "${#failed[@]}" -gt 0 ]; then
+		echo "==> Failed: ${failed[*]}" >&2
+		exit 1
+	fi
 fi
 
 echo "==> Done ✓"

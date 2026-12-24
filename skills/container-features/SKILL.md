@@ -34,17 +34,14 @@ Look before you ask. Collect these signals:
 | `manifest.yml`, `xs-security.json`, a `cf` script in `package.json` | `btp-cli-tools` |
 | `xs-app.json`, `@sap/html5-app-deployer`, an HTML5 repository module in `mta.yaml` | suggest `html5-plugin` in `btp-cli-tools` `plugins` |
 | `ui5.yaml`, `webapp/manifest.json`, `@sap/ux-ui5-tooling`, `@ui5/cli` | `fiori-dev-stack` |
-| `tsconfig.json` or `typescript` in `package.json` | `typescript` (major `2`) |
+| `tsconfig.json` or `typescript` in `package.json` | `typescript` (major `3`) |
 | `@scope:registry=` lines in a project `.npmrc`, or scoped packages from a private registry | `npm-feeds` (see step 3) |
 | `engines.node` in `package.json`, `.nvmrc` | the `version` of the Node Feature |
 | an existing `.devcontainer/devcontainer.json`, `Dockerfile` or `docker-compose.yml` | extend it, don't replace it |
 
-Two Features have no project signal, so ask instead of adding them silently:
-
-- `dev-defaults` is an opinionated editor setup (Copilot Chat, GitLens, English and German spell
-  check, format on save, a ruler at 80). Offer it; some teams have their own.
-- `devcontainer-tools` installs the Dev Container CLI. Useful for people who build or test dev
-  containers themselves, or run them in CI.
+`devcontainer-tools` has no project signal, so ask instead of adding it silently. It installs the
+Dev Container CLI, which is useful for people who build or test dev containers themselves, or run
+them in CI.
 
 Starting from nothing? The ready-made templates in
 [cbs-consulting/container-templates](https://github.com/cbs-consulting/container-templates) may
@@ -54,14 +51,20 @@ already fit. Mention them before you write a file by hand.
 
 Rules that hold for every Feature:
 
-- **Node first.** Every Feature except `btp-cli-tools` and `dev-defaults` needs npm. Add
+- **Node first.** Every Feature except `btp-cli-tools` needs npm. Add
   `ghcr.io/devcontainers/features/node` with `"version": "lts"` or the project's major. Without
-  it the build stops with `ERROR: npm was not found on PATH`.
+  it the build stops with `ERROR: npm was not found on PATH`. The latest `@sap/cds-dk` needs
+  Node.js 22.12; for a project on Node.js 20, pin `cds-dk` to a 9.x version.
 - **Debian or Ubuntu base.** `btp-cli-tools` installs from apt. Keep the user's image if it is
   Debian or Ubuntu based; otherwise suggest `mcr.microsoft.com/devcontainers/base:ubuntu`.
 - **Major tags.** Reference each Feature by its current major, read from the `version` field
-  (today `:1` for all of them and `:2` for `typescript`). `typescript:2` replaced `ts-node` with
-  `tsx`; stay on `:1` only if the project needs ts-node.
+  (today `:2` for `typescript` and `:1` for the
+  rest). `typescript:2` replaced `ts-node` with `tsx`. If the project needs ts-node, add `ts-node`
+  and `typescript@5` to its dev dependencies; the global ts-node from `typescript:1` crashes with
+  TypeScript 7.
+- **Extensions go in the project.** The Features install no VS Code extensions. If the user wants
+  some, add them under `customizations.vscode.extensions`; each Feature README lists recommended
+  ones. Add only what the user asks for, since every extension slows the container down.
 - **`none` skips a tool.** Every npm-based option takes `latest`, an exact version, or `none`.
   For example `"mbt": "none"` when the project has no `mta.yaml` and the user does not want it.
 - **Merge, don't overwrite.** Keep the user's existing keys, comments, Features and
@@ -74,7 +77,7 @@ A CAP project with an MTA and a private feed ends up like this:
   "name": "my-cap-app",
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
   "features": {
-    "ghcr.io/devcontainers/features/node:1": { "version": "lts" },
+    "ghcr.io/devcontainers/features/node:2": { "version": "lts" },
     "ghcr.io/cbs-consulting/container-features/cap-dev-stack:1": {},
     "ghcr.io/cbs-consulting/container-features/btp-cli-tools:1": { "plugins": "multiapps" },
     "ghcr.io/cbs-consulting/container-features/npm-feeds:1": {
@@ -92,7 +95,7 @@ A CAP project with an MTA and a private feed ends up like this:
 npm-based tools default to `latest`, resolved when the image is built, so a rebuild can bring a
 new `@sap/cds-dk` without any change to the file. Ask once whether the container must be
 reproducible (a team, CI, a project in maintenance). If yes, pin exact versions; get the current
-one with `npm view <package> version`, for example `"cds-dk": "8.6.1"`. A tag such as `:1.2.0`
+one with `npm view <package> version`, for example `"cds-dk": "10.2.2"`. A tag such as `:1.2.0`
 also locks the Feature itself.
 
 ### Cloud Foundry plugins
@@ -141,12 +144,15 @@ Feature's job, don't do it by hand.
 | Symptom | Cause and fix |
 | --- | --- |
 | `ERROR: npm was not found on PATH` | The Node Feature is missing. Add it. |
-| `cf` is missing, the build log says `Cloud Foundry CLI installation failed and will be skipped` | The Cloud Foundry apt repository was unavailable or its key invalid (for example cloudfoundry/cli#3863). The build went on because `skip-cf-on-failure` is `true`. Rebuild later; set it to `false` to make the build fail instead. |
+| `ERROR: Malformed npm-feeds entry` stops the build | An entry in `feeds` has no `@` before the scope, no `https://` in the URL, or an invalid variable name. Fix the entry named in the log. |
+| `cf` is missing, the build log says `Cloud Foundry CLI installation failed and will be skipped` | Both the Cloud Foundry apt repository and the GitHub release download failed. The build went on because `skip-cf-on-failure` is `true`. Rebuild later; set it to `false` to make the build fail instead. |
 | No token prompt, or the prompt was skipped | Run `bash /usr/local/share/npm-feeds/post-create.sh` in the container terminal. It is safe to run again. |
 | `npm install` gets 401 or 403 from the feed | The token is wrong, expired or lacks package read access. Create a new one, then run the post-create script again. |
 | `remoteEnv` variable is empty | It was not set on the host when VS Code started. Set it, restart VS Code, rebuild. |
 | Tools changed after a rebuild with no config change | `latest` resolved to a newer version. Pin the last working version. |
-| `ts-node` is gone | `typescript:2` replaced it with `tsx`. Use `tsx`, or go back to `typescript:1`. |
+| `ts-node` is gone | `typescript:2` replaced it with `tsx`. Use `tsx`, or run `npm install -D ts-node typescript@5` in the project. Don't go back to `typescript:1`, whose ts-node crashes with TypeScript 7. |
+| CDS, Fiori, ESLint or Prettier extensions are gone | Since `cap-dev-stack` 1.1.0, `fiori-dev-stack` 1.1.0 and `typescript` 2.1.0, the Features install no extensions. Add them under `customizations.vscode.extensions` (see the Feature README). |
+| `ERROR: <package> was installed, but '<tool> --version' failed` stops the build | The tool doesn't support the Node.js version, or its download failed; the log shows which. For example, `@sap/cds-dk` 10 needs Node.js 22.12, so raise the Node Feature's `version` or pin `"cds-dk": "9.9.8"`. After a failed download, rebuild. |
 
 Report a bug in a Feature at
 [cbs-consulting/container-features](https://github.com/cbs-consulting/container-features/issues).
