@@ -7,7 +7,7 @@ Each package has its own version option that accepts:
 
 - `latest` &mdash; install the latest version (default),
 - `none` &mdash; skip the package,
-- a specific version typed by hand (e.g. `8.6.1`).
+- a specific version typed by hand (e.g. `10.2.2`).
 
 `latest` is resolved when the container image is built, so rebuilding the same configuration can install newer versions. Pin the last working exact version if an update causes a problem or the toolchain must remain stable.
 
@@ -15,7 +15,7 @@ Each package has its own version option that accepts:
 
 ```jsonc
 "features": {
-    "ghcr.io/devcontainers/features/node:1": {},
+    "ghcr.io/devcontainers/features/node:2": {},
     "ghcr.io/cbs-consulting/container-features/cap-dev-stack:1": {
         "cds-dk": "latest",
         "mbt": "none"
@@ -33,13 +33,23 @@ Each package has its own version option that accepts:
 
 ## OS Support
 
-Any image where `npm` is available on `PATH`. Runs as `root` during the build.
+Debian and Ubuntu based images with `npm` on `PATH`. The install script needs `bash`, which Alpine images don't include.
 
-## VS Code Customizations
+The build runs as `root`. The packages then get the same owner and group as the global `node_modules` folder, so where the container user manages that folder, as with the Node Feature, `npm install -g` can update them. The build fails if an installed tool doesn't start.
 
-This feature automatically installs the following when VS Code connects:
+The latest `@sap/cds-dk` needs Node.js 22.12 or newer. On an older Node.js version, pin a version that supports it, for example `"cds-dk": "9.9.8"` on Node.js 20.
 
-**Extensions:** `SAPSE.vscode-cds`, `qwtel.sqlite-viewer`, `humao.rest-client`
+## Recommended extensions
 
-**Settings:**
-- `[cds]` → formatter: `SAPSE.vscode-cds`
+> **1.1.0:** This Feature no longer installs VS Code extensions or settings, because they slowed down
+> containers that combined several Features. Pin `cap-dev-stack:1.0.3` to keep them, or add the ones
+> you want to your own `devcontainer.json`:
+
+```jsonc
+"customizations": {
+    "vscode": {
+        "extensions": ["SAPSE.vscode-cds", "qwtel.sqlite-viewer", "humao.rest-client"],
+        "settings": { "[cds]": { "editor.defaultFormatter": "SAPSE.vscode-cds" } }
+    }
+}
+```

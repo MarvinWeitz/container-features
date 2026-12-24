@@ -3,9 +3,11 @@
 ## Supported Versions
 
 Each Feature is versioned and published on its own. Only the latest release
-of each Feature receives security fixes. The major version tag, such as `:1`,
-always points at that release, so a rebuild picks up the fix unless you pinned
-a full version such as `:1.2.0`.
+of each Feature receives security fixes. A major version tag, such as `:1`,
+points at the latest release of that major version. A rebuild therefore picks
+up a fix if you use the tag of the newest major version. It doesn't if you
+pinned a full version such as `:1.2.0`, or if the Feature has moved on to a
+new major version, as `typescript` has with `:2`.
 
 ## Reporting a Vulnerability
 

@@ -1,10 +1,10 @@
 #!/bin/bash
-# Scenario test for 'typescript' (typescript only, tsx skipped).
+# Scenario test for 'typescript' (pinned typescript, tsx skipped).
 set -e
 
 source dev-container-features-test-lib
 
-check "tsc is installed" tsc --version
+check "tsc has the pinned version" bash -c "tsc --version | grep -Fx 'Version 5.9.3'"
 check "tsx is not installed" bash -c "! command -v tsx"
 
 reportResults

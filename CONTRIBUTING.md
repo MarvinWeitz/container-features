@@ -51,7 +51,9 @@ approach.
    version for a new option, and a major version for a change that can break
    existing `devcontainer.json` files, such as a removed option or a changed
    default. CI publishes the new version when the change is merged into
-   `main`; without a bump, the change is not published.
+   `main`; without a bump, the change is not published. The **Changelog entry**
+   check fails if a Feature changed without a higher version. A change to its
+   `README.md` alone needs none, and the label "no changelog" skips the check.
 7. Update the Feature's `README.md` if you added or changed an option, and the
    top-level `README.md` if you added a Feature. If the change affects how a
    Feature is chosen or set up (a new Feature, a new major version, a renamed
@@ -62,9 +64,10 @@ approach.
    describes the change for users and starts with the Feature and its new
    version, for example `npm-feeds 1.0.6: keep existing .npmrc`. A pull
    request that changes nothing a user notices, such as a CI, test or
-   documentation fix, gets the label "no changelog" instead.
+   documentation fix, gets the label "no changelog" instead. Dependabot pull
+   requests need neither.
 9. Open a pull request against `main` and fill in the template. It needs the
-   checks **Test features** and **Changelog entry**.
+   checks **Test features** (lint and scenario tests) and **Changelog entry**.
 
 Pull requests are merged through a merge queue. Once the checks pass and the
 pull request is approved, choose **Merge when ready**: GitHub tests it on top

@@ -15,7 +15,7 @@ Each package has its own version option that accepts:
 
 ```jsonc
 "features": {
-    "ghcr.io/devcontainers/features/node:1": {},
+    "ghcr.io/devcontainers/features/node:2": {},
     "ghcr.io/cbs-consulting/container-features/fiori-dev-stack:1": {}
 }
 ```
@@ -29,23 +29,46 @@ Each package has its own version option that accepts:
 
 ## OS Support
 
-Any image where `npm` is available on `PATH`. Runs as `root` during the build.
+Debian and Ubuntu based images with `npm` on `PATH`. The install script needs `bash`, which Alpine images don't include.
 
-## VS Code Customizations
+The build runs as `root`. The packages then get the same owner and group as the global `node_modules` folder, so where the container user manages that folder, as with the Node Feature, `npm install -g` can update them. The build fails if an installed tool doesn't start.
 
-This feature automatically installs the following when VS Code connects:
+## Recommended extensions
 
-**Extensions:** `formulahendry.auto-rename-tag`, `SAPSE.sap-ux-fiori-tools-extension-pack`, `lokalise.i18n-ally`
+> **1.1.0:** This Feature no longer installs VS Code extensions or settings, because they slowed down
+> containers that combined several Features. Pin `fiori-dev-stack:1.0.2` to keep them, or add the ones
+> you want to your own `devcontainer.json`. Set project-specific paths like `i18n-ally.localesPaths`
+> there too:
 
-**Settings** (project-specific paths like `i18n-ally.localesPaths` must be set in your own `devcontainer.json`):
-- `i18n-ally.displayLanguage: "de"`
-- `i18n-ally.enabledFrameworks: ["ui5"]`
-- `i18n-ally.keystyle: "flat"`
-- `i18n-ally.sourceLanguage: "de"`
-- `i18n-ally.regex.usageMatchAppend` for `t('key')` pattern
-
-**MCP servers** (add to your `devcontainer.json` `customizations.vscode.mcp`):
 ```jsonc
-"ui5-mcp": { "command": "npx", "args": ["-y", "@ui5/mcp-server"], "type": "stdio" },
-"fiori-mcp": { "command": "npx", "args": ["-y", "@sap-ux/fiori-mcp-server@latest", "fiori-mcp"], "type": "stdio" }
+"customizations": {
+    "vscode": {
+        "extensions": [
+            "SAPSE.sap-ux-fiori-tools-extension-pack",
+            "lokalise.i18n-ally",
+            "formulahendry.auto-rename-tag"
+        ],
+        "settings": {
+            "i18n-ally.displayLanguage": "de",
+            "i18n-ally.enabledFrameworks": ["ui5"],
+            "i18n-ally.keystyle": "flat",
+            "i18n-ally.sourceLanguage": "de",
+            "i18n-ally.regex.usageMatchAppend": ["\\bt\\(['\"`]({key})['\"`]\\)"]
+        }
+    }
+}
+```
+
+**MCP servers** (add to your `devcontainer.json` `customizations`):
+```jsonc
+"customizations": {
+    "vscode": {
+        "mcp": {
+            "servers": {
+                "ui5-mcp": { "command": "npx", "args": ["-y", "@ui5/mcp-server"], "type": "stdio" },
+                "fiori-mcp": { "command": "npx", "args": ["-y", "@sap-ux/fiori-mcp-server@latest", "fiori-mcp"], "type": "stdio" }
+            }
+        }
+    }
+}
 ```
