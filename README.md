@@ -42,7 +42,7 @@ Add the Features you need to `.devcontainer/devcontainer.json`:
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
   "features": {
     "ghcr.io/devcontainers/features/node:2": { "version": "lts" },
-    "ghcr.io/cbs-consulting/container-features/cap-dev-stack:2": {}
+    "ghcr.io/cbs-consulting/container-features/cap-dev-stack:1": {}
   }
 }
 ```
@@ -56,10 +56,10 @@ Then run **Dev Containers: Rebuild and Reopen in Container** in VS Code.
   "features": {
     "ghcr.io/devcontainers/features/node:2": { "version": "lts" },
     "ghcr.io/cbs-consulting/container-features/devcontainer-tools:1": {},
-    "ghcr.io/cbs-consulting/container-features/typescript:3": {},
+    "ghcr.io/cbs-consulting/container-features/typescript:2": {},
     "ghcr.io/cbs-consulting/container-features/btp-cli-tools:1": {},
-    "ghcr.io/cbs-consulting/container-features/cap-dev-stack:2": {},
-    "ghcr.io/cbs-consulting/container-features/fiori-dev-stack:2": {},
+    "ghcr.io/cbs-consulting/container-features/cap-dev-stack:1": {},
+    "ghcr.io/cbs-consulting/container-features/fiori-dev-stack:1": {},
     "ghcr.io/cbs-consulting/container-features/npm-feeds:1": {
       "feeds": "@myorg|https://pkgs.dev.azure.com/org/_packaging/feed/npm/registry/|AZURE_DEVOPS_PAT"
     }
@@ -77,7 +77,7 @@ npm-based tools default to `latest`, which is resolved when the image is built. 
 ```jsonc
 {
   "features": {
-    "ghcr.io/cbs-consulting/container-features/cap-dev-stack:2": {
+    "ghcr.io/cbs-consulting/container-features/cap-dev-stack:1": {
       "cds-dk": "10.2.2",
       "mbt": "none"   // "none" skips installation
     }

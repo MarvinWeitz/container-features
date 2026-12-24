@@ -58,7 +58,7 @@ Rules that hold for every Feature:
 - **Debian or Ubuntu base.** `btp-cli-tools` installs from apt. Keep the user's image if it is
   Debian or Ubuntu based; otherwise suggest `mcr.microsoft.com/devcontainers/base:ubuntu`.
 - **Major tags.** Reference each Feature by its current major, read from the `version` field
-  (today `:2` for `cap-dev-stack` and `fiori-dev-stack`, `:3` for `typescript` and `:1` for the
+  (today `:2` for `typescript` and `:1` for the
   rest). `typescript:2` replaced `ts-node` with `tsx`. If the project needs ts-node, add `ts-node`
   and `typescript@5` to its dev dependencies; the global ts-node from `typescript:1` crashes with
   TypeScript 7.
@@ -78,7 +78,7 @@ A CAP project with an MTA and a private feed ends up like this:
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
   "features": {
     "ghcr.io/devcontainers/features/node:2": { "version": "lts" },
-    "ghcr.io/cbs-consulting/container-features/cap-dev-stack:2": {},
+    "ghcr.io/cbs-consulting/container-features/cap-dev-stack:1": {},
     "ghcr.io/cbs-consulting/container-features/btp-cli-tools:1": { "plugins": "multiapps" },
     "ghcr.io/cbs-consulting/container-features/npm-feeds:1": {
       "feeds": "@myorg|https://pkgs.dev.azure.com/org/_packaging/feed/npm/registry/|AZURE_DEVOPS_PAT"
@@ -151,7 +151,7 @@ Feature's job, don't do it by hand.
 | `remoteEnv` variable is empty | It was not set on the host when VS Code started. Set it, restart VS Code, rebuild. |
 | Tools changed after a rebuild with no config change | `latest` resolved to a newer version. Pin the last working version. |
 | `ts-node` is gone | `typescript:2` replaced it with `tsx`. Use `tsx`, or run `npm install -D ts-node typescript@5` in the project. Don't go back to `typescript:1`, whose ts-node crashes with TypeScript 7. |
-| CDS, Fiori, ESLint or Prettier extensions are gone | Since `cap-dev-stack:2`, `fiori-dev-stack:2` and `typescript:3`, the Features install no extensions. Add them under `customizations.vscode.extensions` (see the Feature README). |
+| CDS, Fiori, ESLint or Prettier extensions are gone | Since `cap-dev-stack` 1.1.0, `fiori-dev-stack` 1.1.0 and `typescript` 2.1.0, the Features install no extensions. Add them under `customizations.vscode.extensions` (see the Feature README). |
 | `ERROR: <package> was installed, but '<tool> --version' failed` stops the build | The tool doesn't support the Node.js version, or its download failed; the log shows which. For example, `@sap/cds-dk` 10 needs Node.js 22.12, so raise the Node Feature's `version` or pin `"cds-dk": "9.9.8"`. After a failed download, rebuild. |
 
 Report a bug in a Feature at

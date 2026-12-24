@@ -13,7 +13,7 @@ Requires Node.js / npm. Add `ghcr.io/devcontainers/features/node` before this fe
 
 > **2.0.0:** `ts-node` was replaced by `tsx`, and the `ts-node` option no longer exists. If you need ts-node, install it in your project next to TypeScript 5: `npm install -D ts-node typescript@5`. Don't go back to `typescript:1` for it: a global ts-node now pulls in TypeScript 7, which it can't run with.
 >
-> **3.0.0:** VS Code extensions (ESLint, Prettier, Pretty TS Errors, Template String Converter) and the settings that depend on them are no longer installed, because they slowed down containers that combined several Features. Add the ones you want to your own `devcontainer.json` (see below), or stay on `typescript:2`.
+> **2.1.0:** VS Code extensions (ESLint, Prettier, Pretty TS Errors, Template String Converter) and the settings that depend on them are no longer installed, because they slowed down containers that combined several Features. Add the ones you want to your own `devcontainer.json` (see below), or pin `typescript:2.0.0`.
 
 `latest` is resolved when the container image is built, so rebuilding the same configuration can install newer versions. Pin the last working exact version if an update causes a problem or the toolchain must remain stable.
 
@@ -57,14 +57,14 @@ The build runs as `root`. The packages then get the same owner and group as the 
 ```jsonc
 "features": {
     "ghcr.io/devcontainers/features/node:2": { "version": "lts" },
-    "ghcr.io/cbs-consulting/container-features/typescript:3": {}
+    "ghcr.io/cbs-consulting/container-features/typescript:2": {}
 }
 ```
 
 Pin a specific TypeScript version:
 
 ```jsonc
-"ghcr.io/cbs-consulting/container-features/typescript:3": {
+"ghcr.io/cbs-consulting/container-features/typescript:2": {
     "typescript": "5.4.5",
     "tsx": "none"
 }

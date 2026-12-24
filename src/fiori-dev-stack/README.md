@@ -16,7 +16,7 @@ Each package has its own version option that accepts:
 ```jsonc
 "features": {
     "ghcr.io/devcontainers/features/node:2": {},
-    "ghcr.io/cbs-consulting/container-features/fiori-dev-stack:2": {}
+    "ghcr.io/cbs-consulting/container-features/fiori-dev-stack:1": {}
 }
 ```
 
@@ -35,8 +35,8 @@ The build runs as `root`. The packages then get the same owner and group as the 
 
 ## Recommended extensions
 
-> **2.0.0:** This Feature no longer installs VS Code extensions or settings, because they slowed down
-> containers that combined several Features. Stay on `fiori-dev-stack:1` to keep them, or add the ones
+> **1.1.0:** This Feature no longer installs VS Code extensions or settings, because they slowed down
+> containers that combined several Features. Pin `fiori-dev-stack:1.0.2` to keep them, or add the ones
 > you want to your own `devcontainer.json`. Set project-specific paths like `i18n-ally.localesPaths`
 > there too:
 

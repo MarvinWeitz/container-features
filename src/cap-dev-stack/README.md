@@ -16,7 +16,7 @@ Each package has its own version option that accepts:
 ```jsonc
 "features": {
     "ghcr.io/devcontainers/features/node:2": {},
-    "ghcr.io/cbs-consulting/container-features/cap-dev-stack:2": {
+    "ghcr.io/cbs-consulting/container-features/cap-dev-stack:1": {
         "cds-dk": "latest",
         "mbt": "none"
     }
@@ -41,8 +41,8 @@ The latest `@sap/cds-dk` needs Node.js 22.12 or newer. On an older Node.js versi
 
 ## Recommended extensions
 
-> **2.0.0:** This Feature no longer installs VS Code extensions or settings, because they slowed down
-> containers that combined several Features. Stay on `cap-dev-stack:1` to keep them, or add the ones
+> **1.1.0:** This Feature no longer installs VS Code extensions or settings, because they slowed down
+> containers that combined several Features. Pin `cap-dev-stack:1.0.3` to keep them, or add the ones
 > you want to your own `devcontainer.json`:
 
 ```jsonc
