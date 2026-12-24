@@ -9,10 +9,12 @@
         }
     },
     "btp_cli_tools_skip_cf_on_failure": {
-        "image": "mcr.microsoft.com/devcontainers/base:debian",
+        "build": {
+            "dockerfile": "Dockerfile"
+        },
         "features": {
             "btp-cli-tools": {
-                "version": "does-not-exist",
+                "version": "8",
                 "skip-cf-on-failure": true,
                 "plugins": "multiapps"
             }

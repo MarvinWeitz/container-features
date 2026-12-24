@@ -45,6 +45,10 @@ unless the pull request has the label "no changelog". From time to time,
   tokens that contain `;`, `#` or a backslash are no longer cut off or changed.
 - npm-feeds 1.1.0: the README recommends `remoteEnv` for the token instead of
   `containerEnv`, which exposes it in the container's configuration.
+- btp-cli-tools 1.1.2: a `version` other than `8`, `7` or `6` now fails the build
+  instead of building without `cf`. `skip-cf-on-failure` also covers failed
+  plugin downloads, while an unknown plugin name still fails. Images without
+  `apt` fail with a clear error.
 - Agent skill 0.1.0: new agent skill in `skills/container-features/SKILL.md`
   that picks and sets up the Features in a `devcontainer.json`. The repository
   is an agent plugin (`plugin.json` and `.claude-plugin/plugin.json`), so the

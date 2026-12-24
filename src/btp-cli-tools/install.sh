@@ -1,11 +1,30 @@
-#!/usr/bin/env bash
+#!/bin/sh
+# shellcheck shell=bash
 # Installs the Cloud Foundry CLI from the official Cloud Foundry apt repository.
 # Mirrors the original Dockerfile: add the signing key + apt source, then apt install cf<version>-cli.
 set -e
 
+# This first part is plain sh, so images without apt or bash (for example Alpine) get a readable error.
+if ! command -v apt-get >/dev/null 2>&1; then
+	echo "ERROR: btp-cli-tools needs a Debian or Ubuntu based image; apt-get was not found." >&2
+	exit 1
+fi
+if [ -z "${BASH_VERSION:-}" ]; then
+	exec bash "$0" "$@"
+fi
+
 # Feature options are exposed as uppercased environment variables (version -> VERSION).
 VERSION="${VERSION:-8}"
 SKIP_CF_ON_FAILURE="${SKIP_CF_ON_FAILURE:-true}"
+
+# A mistyped version must not look like a repository outage, so skip-cf-on-failure does not cover it.
+case "${VERSION}" in
+	6 | 7 | 8) ;;
+	*)
+		echo "ERROR: Unsupported version '${VERSION}'. Use a Cloud Foundry CLI major version: 8, 7 or 6." >&2
+		exit 1
+		;;
+esac
 
 echo "Activating feature 'btp-cli-tools' (cf${VERSION}-cli)"
 
@@ -53,6 +72,15 @@ else
 	echo "Done without installing the Cloud Foundry CLI."
 fi
 
+# A plugin download can fail for the same reasons as the apt repository, so skip-cf-on-failure covers it.
+plugin_failure() {
+	if [ "${SKIP_CF_ON_FAILURE}" != "true" ]; then
+		echo "ERROR: Installing $1 failed." >&2
+		exit 1
+	fi
+	echo "WARNING: Installing $1 failed and will be skipped."
+}
+
 # Install CF CLI plugins if requested.
 # PLUGINS is a comma-separated list, e.g. "multiapps,html5-plugin".
 export CF_PLUGIN_HOME=/usr/local/share/cf-plugins
@@ -68,16 +96,32 @@ if [ -n "${PLUGINS:-}" ] && [ "${CF_INSTALLED}" = "true" ]; then
 		> "${CF_PLUGIN_HOME}/SOURCE-NOTICE"
 
 	echo "Adding CF Community plugin repository..."
-	cf add-plugin-repo CF-Community https://plugins.cloudfoundry.org
+	PLUGIN_REPO_ADDED=true
+	if ! cf add-plugin-repo CF-Community https://plugins.cloudfoundry.org; then
+		plugin_failure "the CF Community plugin repository"
+		PLUGIN_REPO_ADDED=false
+	fi
 
-	echo "Installing CF CLI plugins: ${PLUGINS}"
-	IFS=',' read -ra PLUGIN_LIST <<< "${PLUGINS}"
-	for plugin in "${PLUGIN_LIST[@]}"; do
-		plugin="$(echo "$plugin" | tr -d '[:space:]')"
-		[ -z "$plugin" ] && continue
-		echo "Installing plugin: $plugin"
-		cf install-plugin "$plugin" -r CF-Community -f
-	done
+	if [ "${PLUGIN_REPO_ADDED}" = "true" ]; then
+		echo "Installing CF CLI plugins: ${PLUGINS}"
+		IFS=',' read -ra PLUGIN_LIST <<< "${PLUGINS}"
+		for plugin in "${PLUGIN_LIST[@]}"; do
+			plugin="$(echo "$plugin" | tr -d '[:space:]')"
+			[ -z "$plugin" ] && continue
+			echo "Installing plugin: $plugin"
+			if output="$(cf install-plugin "$plugin" -r CF-Community -f 2>&1)"; then
+				printf '%s\n' "${output}"
+				continue
+			fi
+			printf '%s\n' "${output}" >&2
+			# A name the repository doesn't list is a configuration mistake, not an outage.
+			if [[ "${output}" == *"not found in repository"* ]]; then
+				echo "ERROR: Unknown CF CLI plugin '${plugin}'." >&2
+				exit 1
+			fi
+			plugin_failure "plugin '${plugin}'"
+		done
+	fi
 elif [ -n "${PLUGINS:-}" ]; then
 	echo "WARNING: Skipping CF CLI plugins because the Cloud Foundry CLI was not installed."
 fi
