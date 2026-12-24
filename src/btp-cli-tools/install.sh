@@ -1,7 +1,8 @@
 #!/bin/sh
 # shellcheck shell=bash
-# Installs the Cloud Foundry CLI from the official Cloud Foundry apt repository.
-# Mirrors the original Dockerfile: add the signing key + apt source, then apt install cf<version>-cli.
+# Installs the Cloud Foundry CLI from the official Cloud Foundry apt repository:
+# add the signing key + apt source, then apt install cf<version>-cli.
+# If that fails, installs the binary of the official GitHub release instead.
 set -e
 
 # This first part is plain sh, so images without apt or bash (for example Alpine) get a readable error.
@@ -36,7 +37,7 @@ CF_KEYRING=/usr/share/keyrings/cli.cloudfoundry.org.gpg
 CF_SOURCE_LIST=/etc/apt/sources.list.d/cloudfoundry-cli.list
 
 # Adds the signing key + apt source and installs cf<version>-cli.
-# Every step can fail on an unavailable or invalid repository, so all of them are covered by skip-cf-on-failure.
+# Every step can fail on an unavailable or invalid repository, which leads to the GitHub release fallback.
 install_cf() {
 	local key_file
 	key_file="$(mktemp)"
@@ -51,16 +52,56 @@ install_cf() {
 	return "${status}"
 }
 
+# Installs cf<version> from the newest GitHub release of that major version. apt's checks stay untouched.
+# The download is protected by TLS only, which is also all that protects the apt repository's signing key.
+install_cf_from_github() {
+	# cf6 releases are not covered.
+	[ "${VERSION}" != "6" ] || return 1
+
+	local arch
+	case "$(dpkg --print-architecture)" in
+		amd64) arch=x86-64 ;;
+		arm64) arch=arm64 ;;
+		*) return 1 ;;
+	esac
+
+	# The tag list comes from git's HTTP endpoint, which unlike the GitHub REST API has no low anonymous rate limit.
+	local releases
+	releases="$(wget -q -O - "https://github.com/cloudfoundry/cli.git/info/refs?service=git-upload-pack" \
+		| grep -aoE "refs/tags/v${VERSION}\.[0-9]+\.[0-9]+$" | sed 's|.*/v||' | sort -rV | head -n 2)"
+
+	# The newest tag can exist before its release is published, so the one before it is tried too.
+	local release work_dir status=1
+	work_dir="$(mktemp -d)"
+	for release in ${releases}; do
+		echo "Downloading cf${VERSION} ${release} from its GitHub release..."
+		if wget -q -O "${work_dir}/cf.tgz" "https://github.com/cloudfoundry/cli/releases/download/v${release}/cf${VERSION}-cli_${release}_linux_${arch}.tgz" \
+			&& tar -xzf "${work_dir}/cf.tgz" -C "${work_dir}" "cf${VERSION}" \
+			&& "${work_dir}/cf${VERSION}" version \
+			&& install -m 0755 "${work_dir}/cf${VERSION}" "/usr/local/bin/cf${VERSION}" \
+			&& ln -sf "cf${VERSION}" /usr/local/bin/cf; then
+			status=0
+			break
+		fi
+	done
+	rm -rf "${work_dir}"
+	return "${status}"
+}
+
 CF_INSTALLED=true
 if ! install_cf; then
+	echo "WARNING: Installing cf from the Cloud Foundry apt repository failed. Trying the GitHub release."
+	echo "         One upstream example is https://github.com/cloudfoundry/cli/issues/3863."
+	rm -f "${CF_SOURCE_LIST}" "${CF_KEYRING}"
+	install_cf_from_github || CF_INSTALLED=false
+fi
+
+if [ "${CF_INSTALLED}" != "true" ]; then
 	if [ "${SKIP_CF_ON_FAILURE}" != "true" ]; then
 		echo "ERROR: Cloud Foundry CLI installation failed." >&2
 		exit 1
 	fi
 	echo "WARNING: Cloud Foundry CLI installation failed and will be skipped."
-	echo "         One upstream example is https://github.com/cloudfoundry/cli/issues/3863."
-	rm -f "${CF_SOURCE_LIST}" "${CF_KEYRING}"
-	CF_INSTALLED=false
 fi
 
 # Clean up apt lists to keep the image layer small.

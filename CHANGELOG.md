@@ -10,6 +10,9 @@ unless the pull request has the label "no changelog". From time to time,
 
 ## Unreleased
 
+- btp-cli-tools 1.2.0: if the Cloud Foundry apt repository fails, `cf` is
+  installed from its official GitHub release, so it works on Debian 13 again.
+- Agent skill 0.2.1: updates the troubleshooting hint for a missing `cf`.
 - Agent skill 0.2.0: no longer offers `dev-defaults` and adds VS Code
   extensions to the project's `devcontainer.json` only when the user asks.
 - dev-defaults: removed. It only installed VS Code extensions and editor settings,

@@ -1,5 +1,6 @@
 FROM mcr.microsoft.com/devcontainers/base:debian
 
-# Makes the cf8-cli installation fail whether or not the Cloud Foundry repository is healthy,
-# so this scenario always runs the skip-cf-on-failure fallback.
-RUN printf '%s\n' 'Package: cf8-cli' 'Pin: release *' 'Pin-Priority: -1' > /etc/apt/preferences.d/block-cf8-cli
+# Sends every HTTPS download by wget to a closed port, so that neither the apt signing key nor the
+# GitHub release can be fetched and this scenario always runs the skip-cf-on-failure fallback.
+RUN echo 'https_proxy = http://127.0.0.1:9' > /etc/wgetrc-blocked
+ENV WGETRC=/etc/wgetrc-blocked

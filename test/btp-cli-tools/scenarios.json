@@ -20,6 +20,17 @@
             }
         }
     },
+    "btp_cli_tools_github_fallback": {
+        "build": {
+            "dockerfile": "Dockerfile"
+        },
+        "features": {
+            "btp-cli-tools": {
+                "version": "8",
+                "skip-cf-on-failure": false
+            }
+        }
+    },
     "btp_cli_tools_with_plugins": {
         "image": "mcr.microsoft.com/devcontainers/base:debian",
         "features": {

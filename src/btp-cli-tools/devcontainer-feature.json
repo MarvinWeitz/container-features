@@ -1,8 +1,8 @@
 {
     "id": "btp-cli-tools",
-    "version": "1.1.2",
+    "version": "1.2.0",
     "name": "BTP CLI Tools",
-    "description": "Installs BTP CLI tools. Currently includes the Cloud Foundry CLI from the official Cloud Foundry apt repository (cf<version>-cli).",
+    "description": "Installs BTP CLI tools. Currently includes the Cloud Foundry CLI from the official Cloud Foundry apt repository (cf<version>-cli), or from its GitHub release if the repository fails.",
     "containerEnv": {
         "CF_PLUGIN_HOME": "/usr/local/share/cf-plugins"
     },
@@ -19,7 +19,7 @@
         "skip-cf-on-failure": {
             "type": "boolean",
             "default": true,
-            "description": "Keep building when an upstream Cloud Foundry download fails: without CF CLI and plugins if the signing key or verified APT installation fails, or without the affected plugins if a plugin download fails. A failing CF apt repository is removed. One example is https://github.com/cloudfoundry/cli/issues/3863."
+            "description": "Keep building when an upstream Cloud Foundry download fails: without CF CLI and plugins if both the verified APT installation and the GitHub release download fail, or without the affected plugins if a plugin download fails. A failing CF apt repository is removed. One example is https://github.com/cloudfoundry/cli/issues/3863."
         },
         "plugins": {
             "type": "string",

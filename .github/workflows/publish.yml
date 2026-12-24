@@ -60,18 +60,14 @@ jobs:
         include:
           # btp-cli-tools runs one job per scenario, so that a failing one doesn't stop the
           # others. A new scenario needs an entry here.
-          # The fallback for an unavailable CF repository doesn't depend on upstream.
           - feature: btp-cli-tools
             scenario: btp_cli_tools_skip_cf_on_failure
-          # The upstream CF apt repository is signed with an expired key
-          # (https://github.com/cloudfoundry/cli/issues/3863), which current Debian rejects.
-          # Remove "allow-failure" once upstream rotates the key.
+          - feature: btp-cli-tools
+            scenario: btp_cli_tools_github_fallback
           - feature: btp-cli-tools
             scenario: btp_cli_tools_default
-            allow-failure: true
           - feature: btp-cli-tools
             scenario: btp_cli_tools_with_plugins
-            allow-failure: true
     steps:
       - uses: actions/checkout@v7
 

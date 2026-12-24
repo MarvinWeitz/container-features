@@ -145,7 +145,7 @@ Feature's job, don't do it by hand.
 | --- | --- |
 | `ERROR: npm was not found on PATH` | The Node Feature is missing. Add it. |
 | `ERROR: Malformed npm-feeds entry` stops the build | An entry in `feeds` has no `@` before the scope, no `https://` in the URL, or an invalid variable name. Fix the entry named in the log. |
-| `cf` is missing, the build log says `Cloud Foundry CLI installation failed and will be skipped` | The Cloud Foundry apt repository was unavailable or its key invalid (for example cloudfoundry/cli#3863). The build went on because `skip-cf-on-failure` is `true`. Rebuild later; set it to `false` to make the build fail instead. |
+| `cf` is missing, the build log says `Cloud Foundry CLI installation failed and will be skipped` | Both the Cloud Foundry apt repository and the GitHub release download failed. The build went on because `skip-cf-on-failure` is `true`. Rebuild later; set it to `false` to make the build fail instead. |
 | No token prompt, or the prompt was skipped | Run `bash /usr/local/share/npm-feeds/post-create.sh` in the container terminal. It is safe to run again. |
 | `npm install` gets 401 or 403 from the feed | The token is wrong, expired or lacks package read access. Create a new one, then run the post-create script again. |
 | `remoteEnv` variable is empty | It was not set on the host when VS Code started. Set it, restart VS Code, rebuild. |
